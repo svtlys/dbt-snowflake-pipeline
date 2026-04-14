@@ -1,15 +1,31 @@
-Welcome to your new dbt project!
+# DBT Snowflake Pipeline (HW8)
 
-### Using the starter project
+## Overview
+This project implements a data transformation pipeline using dbt and Snowflake. It follows a layered architecture to transform raw data into a final analytics table.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Architecture
+RAW → TRANSFORM → ANALYTICS
 
+- **RAW**: Source tables stored in Snowflake
+- **TRANSFORM**: Data cleaning and staging using CTEs (ephemeral models)
+- **ANALYTICS**: Final table built using dbt models
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Models
+
+### Transform Models
+- `user_session_channel.sql`
+- `session_timestamp.sql`
+
+### Analytics Model
+- `session_summary.sql`
+
+## Features
+- Data transformation using dbt
+- Snapshot tracking for historical changes
+- Data quality testing using dbt tests (`not_null`, `unique`)
+
+## Commands
+
+Run models:
+```bash
+dbt run
